@@ -6,6 +6,16 @@ A photo poster maker that runs in the browser. Add a photo, then caption it, fil
 
 Everything happens on your device: photos and projects stay in your browser and are not uploaded.
 
+## Download for Android
+
+**[⬇ Download Hazecard.apk](https://github.com/petekcs/Hazecard-Photo-Editing-App/releases/latest/download/Hazecard.apk)** (Android 10 or newer)
+
+1. Open the link on your phone and download the file.
+2. Open it, and when Android asks, allow your browser to install apps.
+3. Tap **Install**.
+
+This is a direct download, not from an app store, so Android may warn you about it.
+
 ## Screenshots
 
 The pictures in them are generated artwork.
@@ -55,7 +65,7 @@ cd android
 
 The APK appears in `android/app/build/outputs/apk/debug/`. The app asks for location when you tap *Where I am now*, and for photo access so that picked photos keep their GPS position. Both can be refused. Fonts and the `.zip` reader still load from the web.
 
-It is signed with a debug key: fine for your own phone and for friends, not for an app store.
+For the download version run `./gradlew assembleRelease` instead. It is signed with your computer's standard Android key, so add your own key before publishing to an app store.
 
 ## Make it yours
 

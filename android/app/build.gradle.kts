@@ -16,6 +16,13 @@ android {
         versionCode = 1
         versionName = "1.0"
     }
+    // The download APK: not debuggable, signed with this computer's standard Android key.
+    // Use your own key here before publishing to an app store.
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
