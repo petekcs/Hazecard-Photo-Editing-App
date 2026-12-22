@@ -14,6 +14,8 @@ Everything happens on your device: photos and projects stay in your browser and 
 2. Open it, and when Android asks, allow your browser to install apps.
 3. Tap **Install**.
 
+Updating from 1.0? Save any pictures you want to keep, then uninstall the old app first: 1.1 is signed with a new key, and uninstalling removes saved projects.
+
 This is a direct download, not from an app store, so Android may warn you about it.
 
 ## Screenshots
@@ -65,7 +67,7 @@ cd android
 
 The APK appears in `android/app/build/outputs/apk/debug/`. The app asks for location when you tap *Where I am now*, and for photo access so that picked photos keep their GPS position. Both can be refused. Fonts and the `.zip` reader still load from the web.
 
-For the download version run `./gradlew assembleRelease` instead. It is signed with your computer's standard Android key, so add your own key before publishing to an app store.
+To make a download version signed with your own key, create one with the alias `hazecard` using Java's `keytool`, then run `./release.sh`. It asks for the password and does not store it. The key is expected at `~/hazecard-release.jks`; never commit it.
 
 ## Make it yours
 

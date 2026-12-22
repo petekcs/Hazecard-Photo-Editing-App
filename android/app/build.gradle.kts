@@ -13,14 +13,23 @@ android {
         applicationId = "app.hazecard.web"
         minSdk = 29
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
-    // The download APK: not debuggable, signed with this computer's standard Android key.
-    // Use your own key here before publishing to an app store.
+    // The download APK. release.sh passes in your own signing key; without it,
+    // the computer's standard Android key is used.
+    val password = System.getenv("HAZECARD_PASSWORD")
+    signingConfigs {
+        if (password != null) create("own") {
+            storeFile = file(System.getenv("HAZECARD_KEYSTORE"))
+            storePassword = password
+            keyAlias = "hazecard"
+            keyPassword = password
+        }
+    }
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (password != null) "own" else "debug")
         }
     }
     compileOptions {
