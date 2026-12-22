@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hazecard</title>
+<meta name="description" content="Hazecard is a photo poster maker: add a place caption or a big worn-ink word to a photo, gradient or solid colour, make collages, layer more photos on top, edit light, colour and effects, apply Lightroom .xmp presets and weather, keep projects, and save a JPEG.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Roboto+Condensed:wght@400;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;700&family=Coming+Soon&family=Dancing+Script&family=Carrois+Gothic+SC&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <button id="gallery-open" type="button">Projects</button>
+    <h1>HAZECARD</h1><span id="build">v1.0</span>
+    <button class="round" id="trash" type="button" aria-label="Delete and start over" title="Delete and start over"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
+    <button class="round" id="undo" type="button" aria-label="Undo" title="Undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></svg></button>
+    <button class="round" id="redo" type="button" aria-label="Redo" title="Redo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6"/></svg></button>
+    <button class="primary" id="save" type="button">Save</button>
+  </header>
+  <main id="stage"><canvas id="poster" aria-label="Poster preview"></canvas><label class="file" id="addPhoto">＋ Add your photo<input type="file" accept="image/*" id="addInput"></label><div id="busy" hidden></div></main>
+  <aside><div id="panel"></div><nav id="tabs" role="tablist"></nav></aside>
+</div>
+<div id="gallery" hidden role="dialog" aria-label="Your projects">
+  <div class="top"><h2>Your projects</h2><button type="button" class="primary" id="gallery-new">＋ New</button><button type="button" id="gallery-close">Close</button></div>
+  <p class="hint">Saved in this browser only. Use Save to keep a finished picture somewhere safe.</p>
+  <div id="projects"></div>
+</div>
+<div id="confirm" hidden role="alertdialog" aria-label="Delete and start over"><div>
+  <h2>Delete and start over?</h2>
+  <p>This clears the photos, layers, edits and text of this project. Undo brings them back.</p>
+  <button type="button" class="primary" id="confirm-yes">Delete and start over</button><button type="button" id="confirm-no">Keep it</button>
+</div></div>
+<div id="toast" role="status" hidden></div>
+<div id="sheet" hidden><p>Saving isn't available here. Press and hold (or right-click) the picture to save it.</p><img id="sheetImg" alt="Finished poster"><button type="button" id="sheetClose">Close</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/editing.js"></script>
+<script src="js/collage.js"></script>
+<script src="js/guides.js"></script>
+<script src="js/cities.js"></script>
+<script src="js/location.js"></script>
+<script src="js/projects.js"></script>
+<script src="js/state.js"></script>
+<script src="js/preview.js"></script>
+<script src="js/gestures.js"></script>
+<script src="js/widgets.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/filters.js"></script>
+<script src="js/crop.js"></script>
+<script src="js/export.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
